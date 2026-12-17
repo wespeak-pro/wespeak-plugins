@@ -1,7 +1,7 @@
 {
   "name": "wespeak",
-  "version": "0.1.0",
-  "description": "Use your hotel's WeSpeak workspace to review guest conversations, follow up on leads, analyze results, and manage assistant knowledge and settings with your existing permissions.",
+  "version": "0.1.4",
+  "description": "Review hotel conversations, send guest replies, submit and delete WhatsApp templates, create or delete promotions, and update your assistant with your WeSpeak permissions.",
   "author": {
     "name": "WeSpeak",
     "url": "https://www.wespeak.pro/"

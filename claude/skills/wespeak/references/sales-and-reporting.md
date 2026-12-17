@@ -57,12 +57,13 @@ conversation ID.
 For a stage move, pass the matching `idFunnelSection` and `idFunnelState` returned
 by the configuration tool. Do not supply conflicting stage and outcome choices.
 
-The stage decides part of the outcome. A lead is stored as won only while it sits
-on a stage with `markAsWon: true`: to mark one won, move it to such a stage;
-`metaStatus: "won"` on any other stage is stored as open. A lead on a won stage
-stays won until it is moved to another stage, so marking it lost or open requires
-that stage move as well. The example above applies to a lead that is not on a won
-stage.
+The stage decides part of the outcome. A stage with `markAsWon: true` forces won:
+a lead moved there is stored as won, and while it sits there a lost or open
+outcome is not stored, so marking it lost or open requires moving it to another
+stage in the same call. `metaStatus: "won"` marks a lead won on any stage. A won
+lead stays won when it is only moved to another stage; it stops being won only
+when another outcome is requested. The example above applies to a lead that is not
+on a won stage.
 
 Marking won can trigger existing downstream purchase-attribution behavior; do it
 only for a requested, supported outcome. Never mark won merely because the guest
@@ -81,9 +82,37 @@ Choose the report that measures the requested fact:
 
 | Report | What it measures | Main limits |
 | --- | --- | --- |
-| `overview` | The virtual assistant's activity in a rolling `periodDays` window (default 7): `messages` counts the guest turns it answered, one per turn, and `conversations` the distinct contacts behind them | Excludes messages sent by the team, chats the assistant never answered and, outside web chat, the turns it handed to the team; no response-time or assistant-versus-human split |
+| `overview` | The dashboard summary for one window: `messages` counts the guest turns the virtual assistant answered, one per turn; `conversations` («Conversaciones atendidas»), `quotes` («Cotizaciones») and `bookingLinkClicks` («Clicks en el enlace de reserva») count distinct guests within the window; `won`, `wonAmounts` and `wonByFunnel` are the won stage of each funnel in the Business Intelligence funnel card. `dateFrom`/`dateTo` select exact days; without them, a rolling `periodDays` window (default 7) that ends now | `messages` and `conversations` exclude messages sent by the team, chats the assistant never answered and, outside web chat, the turns it handed to the team; booking-link clicks are counted by the date the link was sent; `won` counts the conversations created in the window that reached a funnel's won stage, whatever their outcome there, so a recent window's sales are not final; no response-time or assistant-versus-human split |
 | `funnel` | Current states of conversations **created** in a rolling period | Not closures occurring during the period or historical state transitions |
 | `pixelConversions` | Browser-reported purchases during the conversion-report period | Soft evidence, not verified payments or all hotel bookings |
+
+For an exact period, such as a closed month or the same month of another year,
+pass `dateFrom` and `dateTo` together with the overview (`YYYY-MM-DD`, both
+inclusive, whole days in the account's time zone). The counts then match the
+dashboard for those dates, and the response echoes the dates and the `timeZone`.
+
+```json
+{"report":"overview","dateFrom":"2025-03-01","dateTo":"2025-03-31"}
+```
+
+The same response carries the period's sales as the dashboard's Business
+Intelligence funnel card shows them: `wonByFunnel` lists each funnel with its won
+stage, the conversations that reached it and their amounts by currency, and `won`
+and `wonAmounts` add the funnels up. They count the conversations **created** in
+the window that reached the won stage, as the card does: every conversation
+standing on it now, whatever its outcome (one marked lost there still counts),
+plus the ones marked won on another stage of the funnel. It is not a count of won
+outcomes. Because they follow creation, compare closed periods, and say that a
+recent one can still grow. `won` is `null` when no funnel has a stage marked as
+won: report it as unavailable, not as zero sales.
+
+`conversations`, `quotes` and `bookingLinkClicks` count each guest once per
+window, so never add or subtract windows to derive another period: a guest active
+in two windows counts in both. Request each period's own dates instead. Only the
+overview accepts dates; funnel and pixel reports return an error with them and
+keep `periodDays`. A missing date, an inverted range or an impossible day returns
+an `error` without reading anything, and so does a count whose read reported a
+failure: report an `error` as unavailable, never as zero.
 
 ```json
 {"report":"funnel","periodDays":30,"limit":50}
@@ -115,10 +144,12 @@ never sum their totals as unique bookings. A sent payment link is not a conversi
 
 Conversation searches filter **last update** in the account's timezone; funnel
 reports filter **creation**; pixel reports filter **purchase-report time** in UTC;
-the overview counts **turns the assistant answered** in a rolling window that
-ends now. State which population each number describes instead of comparing
-them as one cohort. Do not fabricate unavailable period boundaries, revenue or
-conversion denominators from a rolling report.
+the overview counts **activity within its window** (`dateFrom`–`dateTo` in the
+account's timezone, or a rolling `periodDays` window that ends now), dating
+booking-link clicks by when the link was sent and its sales by when each
+conversation was created. State which population each number
+describes instead of comparing them as one cohort. Do not fabricate period
+boundaries, revenue or conversion denominators from a rolling report.
 
 ## `lookupReservation`
 

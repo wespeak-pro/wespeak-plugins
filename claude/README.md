@@ -11,9 +11,20 @@ Connect your hotel's WeSpeak workspace to ChatGPT or Claude. The plugin combines
 - Look up reservations recorded in WeSpeak Payments when that module is enabled.
 - Review and update assistant knowledge, behavior, promotions, and hotel services when your role allows it.
 - Manage conversations and lead stages, investigate assistant issues, and submit a report to WeSpeak operations when requested.
+- Label conversations, edit contact details, add internal notes, archive conversations, and import contacts from a spreadsheet in batches, previewing each batch before anything is saved.
 - Find instructions in the WeSpeak help center.
 
 The available tools depend on your WeSpeak role and enabled modules. This is an operator tool for hotel teams with an existing WeSpeak account. It does not provide a general hotel booking service or access to another customer's workspace.
+
+### Actions that affect guests and your hotel
+
+The WeSpeak MCP server acts on your connected account. Before approving a reply, check the hotel, recipient and exact message. Check the selected template or promotion before deleting it. Explicitly request any changes, support reports or simulations.
+
+- **Send a guest message.** `sendMessageToGuest` sends one real reply from the hotel's channel, using free text when the channel allows it or an approved WhatsApp template. You cannot recall the message. Sending pauses the assistant in that conversation. Meta may charge for template messages.
+- **Submit or delete WhatsApp templates.** `createMessageTemplate` sends a template to Meta for review. `deleteMessageTemplate` permanently deletes it from WeSpeak and, if present, from Meta. Chats, campaigns and automations can no longer use it.
+- **Change what guests see.** `managePromotion` immediately creates, replaces or deletes a hotel promotion. You can also pause or resume the assistant, adjust prices for future quotes, edit or remove hotel information and choose which services the assistant offers. Restoring a knowledge snapshot can overwrite later edits.
+- **Update conversations and notify others.** Reassigning a chat can change which agents can see it. Marking a lead as won can send a purchase conversion event to Meta. Reporting an issue can open a support ticket and notify staff by email or in the app.
+- **Run assistant tests.** Tests, error diagnosis and knowledge checks can send real emails or trigger booking or payment workflows if the hotel has configured them. For a read-only review, ask to inspect existing data without running a simulation.
 
 ### Connect your account
 
@@ -34,11 +45,9 @@ For multiple WeSpeak accounts, use each account's connector URL from its own **W
 - “Find open leads without activity for three days and suggest follow-up priorities.”
 - “Review the assistant's current settings and suggest improvements without making changes.”
 
-Ask explicitly when you want to change data, contact operations, or run an assistant simulation. Simulation and diagnostic tools can exercise configured email, booking, or payment flows; they are not a substitute for a read-only review. The plugin explains the result of each requested action and respects the tools available to your role.
-
 ## Español
 
-Conecta la cuenta de tu hotel en WeSpeak para revisar conversaciones, analizar resultados, dar seguimiento a oportunidades y gestionar el conocimiento y la configuración del asistente según tus permisos.
+Conecta la cuenta de tu hotel en WeSpeak para revisar conversaciones, responder a los huéspedes, analizar resultados, dar seguimiento a oportunidades, etiquetar conversaciones, editar datos de contacto, agregar notas internas, importar contactos desde una hoja de cálculo y gestionar el conocimiento y la configuración del asistente según tus permisos.
 
 Instala el plugin, conecta WeSpeak e inicia sesión con la cuenta de tu hotel. Necesitas tener habilitado el acceso MCP. En Claude/Cowork, completa la conexión en la pestaña **Connectors**; en Claude Code, utiliza `/mcp`. Si gestionas varias cuentas, utiliza las direcciones de conexión de la tarjeta **WeSpeak MCP Connection**, en **Configuración** dentro de WeSpeak, y verifica la cuenta antes de operar.
 
@@ -48,11 +57,19 @@ Ejemplos:
 - “Busca oportunidades abiertas sin actividad durante tres días y sugiere prioridades”.
 - “Revisa la configuración del asistente y propone mejoras sin aplicar cambios”.
 
-Solicita expresamente los cambios, los reportes a operaciones y las simulaciones del asistente. Las herramientas de simulación y diagnóstico pueden ejecutar flujos configurados de correo, reservas o pagos; no equivalen a una consulta de solo lectura.
+### Acciones que afectan a los huéspedes y al hotel
+
+El servidor MCP de WeSpeak utiliza la cuenta que conectaste. Antes de aprobar una respuesta, verifica el hotel, el destinatario y el mensaje exacto. Comprueba qué plantilla o promoción seleccionaste antes de eliminarla. Solicita expresamente los cambios, los reportes a soporte y las simulaciones.
+
+- **Enviar un mensaje a un huésped.** `sendMessageToGuest` envía una respuesta real desde el canal del hotel, con texto libre cuando el canal lo permite o con una plantilla de WhatsApp aprobada. El mensaje no se puede retirar y el asistente queda en pausa en esa conversación. Meta puede cobrar por los mensajes con plantilla.
+- **Enviar o eliminar plantillas de WhatsApp.** `createMessageTemplate` envía una plantilla a Meta para que la revise. `deleteMessageTemplate` la elimina de forma permanente de WeSpeak y también de Meta si la plantilla aún está allí. Los chats, las campañas y las automatizaciones ya no podrán usarla.
+- **Cambiar lo que ven los huéspedes.** `managePromotion` crea, reemplaza o elimina una promoción del hotel de inmediato. También puedes pausar o reactivar al asistente, ajustar los precios de futuras cotizaciones, editar o eliminar información del hotel y elegir los servicios que ofrece el asistente. Restaurar una versión anterior del conocimiento puede sobrescribir cambios posteriores.
+- **Actualizar conversaciones y enviar avisos.** Reasignar un chat puede cambiar qué agentes lo ven. Marcar una oportunidad como ganada puede enviar un evento de conversión de compra a Meta. Reportar un problema puede abrir un ticket de soporte y avisar al equipo por correo o en el panel.
+- **Probar al asistente.** Las pruebas, los diagnósticos y las verificaciones de conocimiento pueden enviar correos reales o activar procesos de reserva o pago configurados por el hotel. Para una revisión de solo lectura, solicita que se consulten los datos existentes sin ejecutar simulaciones.
 
 ## Português (Brasil)
 
-Conecte a conta do seu hotel no WeSpeak para revisar conversas, analisar resultados, acompanhar oportunidades e gerenciar o conhecimento e as configurações do assistente conforme suas permissões.
+Conecte a conta do seu hotel no WeSpeak para revisar conversas, responder aos hóspedes, analisar resultados, acompanhar oportunidades, etiquetar conversas, editar dados de contato, adicionar notas internas, importar contatos de uma planilha e gerenciar o conhecimento e as configurações do assistente conforme suas permissões.
 
 Instale o plugin, conecte o WeSpeak e entre com a conta do seu hotel. O acesso MCP precisa estar habilitado. No Claude/Cowork, conclua a conexão na aba **Connectors**; no Claude Code, use `/mcp`. Se você gerencia várias contas, use os endereços de conexão do cartão **WeSpeak MCP Connection**, em **Configurações** no WeSpeak, e confira a conta antes de agir.
 
@@ -62,7 +79,15 @@ Exemplos:
 - “Encontre oportunidades abertas sem atividade há três dias e sugira prioridades”.
 - “Revise as configurações do assistente e sugira melhorias sem aplicar alterações”.
 
-Solicite explicitamente alterações, relatos para a equipe de operações e simulações do assistente. As ferramentas de simulação e diagnóstico podem executar fluxos configurados de e-mail, reservas ou pagamentos; não são consultas somente de leitura.
+### Ações que afetam os hóspedes e o hotel
+
+O servidor MCP do WeSpeak usa a conta que você conectou. Antes de aprovar uma resposta, confira o hotel, o destinatário e a mensagem exata. Verifique qual modelo ou promoção você selecionou antes de excluir o item. Solicite explicitamente as alterações, os chamados de suporte e as simulações.
+
+- **Enviar uma mensagem a um hóspede.** `sendMessageToGuest` envia uma resposta real pelo canal do hotel, com texto livre quando o canal permite ou com um modelo de mensagem do WhatsApp aprovado. O envio não pode ser desfeito e pausa o assistente nessa conversa. A Meta pode cobrar por mensagens enviadas com modelos.
+- **Enviar ou excluir modelos do WhatsApp.** `createMessageTemplate` envia um modelo à Meta para análise. `deleteMessageTemplate` exclui o modelo permanentemente do WeSpeak e também da Meta, se ele ainda estiver lá. O modelo deixa de estar disponível em conversas, campanhas e automações.
+- **Alterar o que os hóspedes veem.** `managePromotion` cria, substitui ou exclui uma promoção do hotel imediatamente. Você também pode pausar ou reativar o assistente, ajustar os preços das próximas cotações, editar ou excluir informações do hotel e escolher os serviços que o assistente oferece. Restaurar uma versão anterior do conhecimento pode sobrescrever alterações posteriores.
+- **Atualizar conversas e enviar avisos.** Reatribuir uma conversa pode alterar quais agentes têm acesso a ela. Marcar uma oportunidade como ganha pode enviar um evento de conversão de compra à Meta. Relatar um problema pode abrir um chamado de suporte e avisar a equipe por e-mail ou pelo painel.
+- **Testar o assistente.** Testes, diagnósticos e verificações de conhecimento podem enviar e-mails reais ou acionar fluxos de reserva ou pagamento configurados pelo hotel. Para uma análise somente de leitura, solicite a consulta dos dados existentes sem executar simulações.
 
 ## Support and service policies
 

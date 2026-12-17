@@ -1,6 +1,6 @@
 ---
 name: wespeak
-description: Analyze and manage a hotel's WeSpeak account through its connected tools. Use for guest conversations, lead follow-up, funnel and conversion reports, reservations, virtual-assistant knowledge and configuration, promotions, hotel services, and WeSpeak product help.
+description: Analyze and manage a hotel's WeSpeak account through its connected tools. Use for guest conversations and replies, WhatsApp templates, contact labels, details, notes and imports, lead follow-up, funnel and conversion reports, reservations, virtual-assistant knowledge and configuration, promotions, hotel services, and WeSpeak product help.
 ---
 
 # WeSpeak for hotel teams
@@ -31,6 +31,9 @@ Read only the reference relevant to the task:
 | Task | Tools | Reference |
 | --- | --- | --- |
 | Find, understand or manage guest conversations | `searchConversations`, `getConversationMessages`, `manageConversation` | [Conversations](references/conversations.md) |
+| Reply to a guest with free text or an approved WhatsApp template | `getMessageTemplates`, `sendMessageToGuest` | [Messaging](references/messaging.md) |
+| See, create or delete the account's WhatsApp templates and follow Meta's review | `listMessageTemplates`, `createMessageTemplate`, `deleteMessageTemplate` | [Templates](references/templates.md) |
+| Label conversations, edit contact details, add internal notes or import contacts | `getChatLabels`, `setConversationLabels`, `updateContactInfo`, `addConversationNote`, `importContacts` | [Contacts](references/contacts.md) |
 | Prioritize leads, manage their stages, report results or inspect reservations | `getFunnelConfig`, `searchLeads`, `moveLeadStage`, `getMetrics`, `lookupReservation` | [Sales and reporting](references/sales-and-reporting.md) |
 | Read or change the virtual assistant's settings | `getAssistantConfig`, `setAssistantConfig`, `getBehaviorSettings`, `setBehaviorSetting` | [Assistant configuration](references/assistant-configuration.md) |
 | Manage promotions and the services a hotel offers | `getPromotions`, `searchPromotionRates`, `managePromotion`, `getHotelServices`, `setHotelServices` | [Promotions and services](references/promotions-and-services.md) |
@@ -69,8 +72,14 @@ complete text each field should hold because an edit replaces the whole field,
 and distinguish a saved edit from a successful behavioral test.
 `reportToOperations` creates a real support ticket for WeSpeak and emails the
 hotel's own ticket recipients: use it only when the user has asked to report the
-analyzed issue. These tools do not expose a direct guest-message sender;
-preparing a follow-up draft does not send it.
+analyzed issue. `sendMessageToGuest` sends a real message the guest receives
+at once and that cannot be recalled: show the user the exact text, or the
+template and its values, and send only after they approve that message.
+Preparing a draft does not authorize sending it.
+
+`importContacts` creates conversations in the account. Run each batch with
+`dryRun: true` first, show the user what would be imported and what would be
+skipped and why, and import only after they confirm.
 
 `testAssistant` and the tests available inside `knowledgeAssistant` and
 `analyzeAssistantError` use the account's real assistant configuration. They can

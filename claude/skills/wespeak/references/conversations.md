@@ -105,6 +105,8 @@ that contact.
 | Close it | `{"op":"close","conversationId":"conversation-example-01"}` |
 | Reopen it | `{"op":"open","conversationId":"conversation-example-01"}` |
 | Snooze it | `{"op":"snooze","conversationId":"conversation-example-01","snoozeUntil":"2027-02-08T09:00:00-03:00"}` |
+| Archive it | `{"op":"archive","conversationId":"conversation-example-01"}` |
+| Unarchive it | `{"op":"unarchive","conversationId":"conversation-example-01"}` |
 
 Use the exact team email supplied or verified for this account; never guess it.
 Assignment sets the assignee list to that one email. Resolve relative snooze times
@@ -114,6 +116,15 @@ that a conversation changed: only `close` reports an unknown ID. Use IDs
 returned by this account's tools and read back the assignee or status when the
 outcome matters; the read tools do not return the snooze time. These operations
 neither send a guest message nor mark a lead won/lost.
+
+Archiving also closes the conversation, pauses the virtual assistant on it
+permanently and hides it from the default chat list; `changed: false` means it
+was already archived. A conversation on a funnel stage that marks leads as won
+is not archived: that stage keeps the lead won, or makes it won, and the tool
+answers with an error that says which. Unarchiving applies only to an archived conversation: it
+reopens it, reactivates the assistant and leaves the lead outcome open. On any
+other conversation it is refused and nothing changes. Labels, contact details
+and notes are in [Contacts](contacts.md).
 
 ## Example workflow
 
