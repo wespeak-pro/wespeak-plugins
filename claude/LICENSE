@@ -4,8 +4,8 @@ The MIT License below applies only to the following files, relative to this
 LICENSE file, wherever present in the source package or generated bundles:
 
 - Markdown skill files under skills/, including their references.
-- Plugin configuration and metadata: plugin.json, listing.json, mcp.json,
-  .mcp.json, and .claude-plugin/plugin.json.
+- Plugin configuration and metadata: plugin.json, listing.json, the root MCP
+  configuration file of each generated bundle, and .claude-plugin/plugin.json.
 
 The MIT identifier in the plugin manifest refers to these covered files.
 Logos, icons, other images, trademarks, and all other materials are excluded
