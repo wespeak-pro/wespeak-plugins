@@ -31,7 +31,7 @@ Read only the reference relevant to the task:
 | Task | Tools | Reference |
 | --- | --- | --- |
 | Find, understand or manage guest conversations | `searchConversations`, `getConversationMessages`, `manageConversation` | [Conversations](references/conversations.md) |
-| Reply to a guest with free text or an approved WhatsApp template | `getMessageTemplates`, `sendMessageToGuest` | [Messaging](references/messaging.md) |
+| Explain individual replies and bulk campaign limits, or reply to a guest | `getMessageTemplates`, `sendMessageToGuest` | [Messaging](references/messaging.md) |
 | See, create or delete the account's WhatsApp templates and follow Meta's review | `listMessageTemplates`, `createMessageTemplate`, `deleteMessageTemplate` | [Templates](references/templates.md) |
 | Label conversations, edit contact details, add internal notes or import contacts | `getChatLabels`, `setConversationLabels`, `updateContactInfo`, `addConversationNote`, `importContacts` | [Contacts](references/contacts.md) |
 | Prioritize leads, manage their stages, report results or inspect reservations | `getFunnelConfig`, `searchLeads`, `moveLeadStage`, `getMetrics`, `lookupReservation` | [Sales and reporting](references/sales-and-reporting.md) |
@@ -53,7 +53,8 @@ Read only the reference relevant to the task:
   partial failures and warnings can appear inside it. Describe only confirmed
   outcomes. After an uncertain write, read back the state before retrying; do not
   create duplicate promotions or support tickets.
-- Use public documentation tools to verify product instructions and capabilities.
+- For product help, follow [Knowledge and help](references/knowledge-and-help.md)
+  to find and read the official article, including when the tool returns no body.
   Do not promise a booking, payment confirmation, performance improvement or future
   assistant behavior that the returned evidence does not establish.
 
@@ -65,6 +66,13 @@ writers (`setAssistantConfig`, `setBehaviorSetting`, `managePromotion`,
 `setHotelServices`) require reading the current state and presenting the precise
 change before applying it; use their documented preview/confirmation sequence.
 Preserve a confirmation already given for that same concrete change.
+
+The training suggestion writers act on the live assistant too:
+`decideTrainingSuggestion` loads exactly the suggestion's preview (or the
+change drafted from the answers), and turning `setTrainingAutoApply` on applies
+every waiting one_click suggestion and the later ones without asking. Show the
+user the suggestion's preview, or the list of waiting suggestions, and run them
+only after they confirm.
 
 `knowledgeAssistant` can both read and write. For reviews, pass an explicitly
 read-only instruction. For edits, pass only the authorized changes, with the
