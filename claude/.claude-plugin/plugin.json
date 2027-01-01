@@ -1,6 +1,6 @@
 {
   "name": "wespeak",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Review hotel conversations, send guest replies, submit and delete WhatsApp templates, create or delete promotions, and update your assistant with your WeSpeak permissions.",
   "author": {
     "name": "WeSpeak",
@@ -18,7 +18,7 @@
     "whatsapp"
   ],
   "displayName": "WeSpeak",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://www.wespeak.pro/docs/soporte/",
   "privacyPolicyUrl": "https://www.wespeak.pro/avisodeprivacidad/",
   "termsOfServiceUrl": "https://www.wespeak.pro/terminosycondiciones/",
